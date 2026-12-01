@@ -1,8 +1,6 @@
 ---
 name: wrap-up
-description: Ends a work session. Checks unchecked code changes, commits this session's work, and gives a short recap that lists unfinished work. Pushes or opens a pull request only when the user asks for it in the same request. Use only when the user types /wrap-up.
-argument-hint: "[push | pr] [notes for the recap]"
-disable-model-invocation: true
+description: "Ends a work session. Checks unchecked code changes, commits this session's work, and gives a short recap that lists unfinished work. Pushes or opens a pull request only when the user asks for it in the same request. Use only when the user types /wrap-up."
 ---
 
 # Wrap up
@@ -21,7 +19,7 @@ Talk to the user in the language they use. The project's own instructions (CLAUD
 
 1. **See the state.** Run `git status`, `git diff --stat` and `git log --oneline -5`. Note the current branch, its upstream, and commits that are not pushed. If the folder is not in a git repo, skip the git steps and say so in the recap.
 
-2. **Check the work.** If this session changed code, scripts or config and no check has run on the final version, have the `sonnet-checker` agent check it against what the user asked for in this session. Give it the request, the changed files and how to test them. Skip the check for changes to notes and documents only, and when a check already passed on the final version.
+2. **Check the work.** If this session changed code, scripts or config and no check has run on the final version, have the `checker` agent check it against what the user asked for in this session. Give it the request, the changed files and how to test them. Skip the check for changes to notes and documents only, and when a check already passed on the final version.
    - On FAIL: fix the real problems and check again. If a fix needs the user's decision, do not commit the broken part. List it as a leftover in the recap.
 
 3. **Commit.**

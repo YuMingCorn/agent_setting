@@ -1,8 +1,6 @@
 ---
 name: restate
-description: Before any work starts, restates in the agent's own words what the user's goal is, what problem they are trying to solve, and what is still unclear, then stops and waits for the user's reply. Use only when the user types /restate.
-argument-hint: "[the task to restate; default: the user's latest request]"
-disable-model-invocation: true
+description: "Before any work starts, restates in the agent's own words what the user's goal is, what problem they are trying to solve, and what is still unclear, then stops and waits for the user's reply. Use only when the user types /restate."
 ---
 
 # Restate

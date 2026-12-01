@@ -1,8 +1,6 @@
 ---
 name: sharpen
-description: Raises how a task is done to the standard of the best people in its field. Finds the primary sources, picks the method, tests technical choices with small experiments, leaves product trade-offs to the user, sets acceptance checks that rest on outside evidence, and rewrites the prompt. Use only when the user types /sharpen. Usually runs after /reframe.
-argument-hint: "[the request to deepen; default: the latest /reframe output or the user's latest request]"
-disable-model-invocation: true
+description: "Raises how a task is done to the standard of the best people in its field. Finds the primary sources, picks the method, tests technical choices with small experiments, leaves product trade-offs to the user, sets acceptance checks that rest on outside evidence, and rewrites the prompt. Use only when the user types /sharpen. Usually runs after /reframe."
 ---
 
 # Sharpen

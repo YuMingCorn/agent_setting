@@ -1,8 +1,6 @@
 ---
 name: reframe
-description: Gets the problem right before work starts. Reads the source material, resolves ambiguous readings, collects key terms and lessons from nearby fields, fills in missing constraints, and rewrites the request. Builds nothing. Use only when the user types /reframe. Run it before /sharpen.
-argument-hint: "[the request to clarify; default: the user's latest request]"
-disable-model-invocation: true
+description: "Gets the problem right before work starts. Reads the source material, resolves ambiguous readings, collects key terms and lessons from nearby fields, fills in missing constraints, and rewrites the request. Builds nothing. Use only when the user types /reframe. Run it before /sharpen."
 ---
 
 # Reframe
