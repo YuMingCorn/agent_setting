@@ -45,7 +45,7 @@ cp -R skills/* ~/.agents/skills/
 | 路徑 | 內容 |
 |---|---|
 | `agents/` | 7 個 subagent，Antigravity CLI 格式。**修改來源。** |
-| `skills/` | 6 個 skill，Agent Skills 格式。**修改來源。** |
+| `skills/` | 7 個 skill，Agent Skills 格式。**修改來源。** |
 | `claude-only/` | 只限 Claude Code 的項目（`agy-runner`、`/brain` 與 `tools/agy_run.py`）。**修改來源。** |
 | `targets/` | `build.ps1` 產生的 Claude Code 與 Codex 版本。不要手動修改。 |
 | `build.ps1` | 從 `agents/`、`skills/` 與 `claude-only/` 產生 `targets/`。 |
@@ -88,6 +88,7 @@ cp -R skills/* ~/.agents/skills/
 | `/first-principle` | Antigravity CLI、Claude Code、Codex | 拆解到公理，再從公理重新推演出解法。 |
 | `/wrap-up` | Antigravity CLI、Claude Code、Codex | 收工：用 `checker` 檢查改動、commit，並給總結。 |
 | `/session-review` | Antigravity CLI、Claude Code、Codex | 回顧最近的 Antigravity（或 Claude Code）對話紀錄，整理習慣並建議規則或 skill。 |
+| `/context-audit` | Antigravity CLI、Claude Code、Codex | 稽核給 agent 看的文字檔，把可強制執行的規則改寫成程式、lint 與測試，並用盲測消融實驗驗證剩餘文字。 |
 | `/brain` | 只限 Claude Code | 用 Fable（high effort）規劃大型工作，再分派給角色導向團隊。 |
 
 呼叫 skill 時，在 Antigravity CLI 和 Claude Code 輸入 `/名稱`，在 Codex 輸入 `$名稱`。所有 skill 皆為手動觸發：Antigravity 靠描述中的「Use only when ...」，Claude Code 加上 `disable-model-invocation: true`，Codex 則靠自動產生的 `agents/openai.yaml`。
@@ -139,6 +140,14 @@ cp -R skills/* ~/.agents/skills/
 ```
 
 透過 `uv run --no-project python -I` 執行 `session_review.py`。預設使用 `--source antigravity` 讀取 `~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl`，也支援 `--source claude` 與 `--source all`。輸出會寫到 git repo 外的暫存資料夾，比對過去複盤與現有規則後列出編號建議，由你決定要實作哪些項目。
+
+### `/context-audit`
+
+```
+/context-audit [範圍路徑或 'inventory-only'，預設整個 repo]
+```
+
+稽核 repo 內所有給 agent 看的非結構化文字（`AGENTS.md`、skill、cursor 規則、架構與規格文件）。先盤點檔案位元組大小，將每條規則分類為重述程式碼、可機械強制執行、或不可簡化的判斷準則，並在刪除文字與啟動消融實驗前先暫停取得確認；把可強制執行的規則移入 lint、型別與測試，再用預先登記刪減規則的盲測 A/B/C 消融實驗決定是否保留剩餘文字。
 
 ### `/brain`（只限 Claude Code）
 

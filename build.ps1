@@ -22,6 +22,7 @@ $claudeAgentConfig = @{
 
 # Claude Code per-skill argument hints.
 $claudeSkillHints = @{
+    'context-audit'   = "[scope path or 'inventory-only'; default: whole repo]"
     'first-principle' = "[the problem to think through; default: the user's latest request]"
     'reframe'         = "[the request to clarify; default: the user's latest request]"
     'restate'         = "[the task to restate; default: the user's latest request]"
