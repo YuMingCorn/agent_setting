@@ -89,7 +89,7 @@ Lives under `claude-only/` together with `claude-only/tools/agy_run.py`. When ru
 | `/wrap-up` | Antigravity CLI, Claude Code, Codex | Checks unchecked work with `checker`, commits session changes, and gives a recap. |
 | `/session-review` | Antigravity CLI, Claude Code, Codex | Reviews recent Antigravity (or Claude Code) transcripts to surface habits and suggest rules or skills. |
 | `/context-audit` | Antigravity CLI, Claude Code, Codex | Audits agent-facing prose, moves enforceable rules into code/lints/tests, and proves remaining text with a blinded ablation eval. |
-| `/forge` | Antigravity CLI, Claude Code, Codex | High-leverage engineering in four modes: 100x speedup (`speed`), halve the codebase (`prune`), bug fixes to property tests (`props`), and invariant proofs or counterexamples (`prove`). |
+| `/forge` | Antigravity CLI, Claude Code, Codex | High-leverage engineering in four modes: 100x speedup (`speed`), halve the codebase (`prune`), bug fixes to property tests (`props`), invariant proofs or counterexamples (`prove`), or all four in sequence (`all`). |
 | `/brain` | Claude Code only | Uses Fable (high effort) to plan large tasks and delegate to the role-based team. |
 
 Call skills with `/name` in Antigravity CLI and Claude Code, or `$name` in Codex. All skills are manual-only: Antigravity relies on the description ("Use only when ..."), Claude Code adds `disable-model-invocation: true`, and Codex uses the generated `agents/openai.yaml`.
@@ -153,10 +153,10 @@ Audits all unstructured agent-facing text (`AGENTS.md`, skills, cursor rules, ar
 ### `/forge`
 
 ```
-/forge [speed | prune | props | prove] [target path or scope]
+/forge [speed | prune | props | prove | all] [target path or scope]
 ```
 
-Runs one of four high-leverage engineering passes with measured baselines and strict verification: `speed` profiles and optimizes toward 100x performance, `prune` cuts dead code and complexity toward half the LOC without breaking behavior, `props` mines git bug-fix history into property-based tests, and `prove` extracts implicit invariants and formally proves them or produces reproducing counterexamples.
+Runs one of four high-leverage engineering passes with measured baselines and strict verification: `speed` profiles and optimizes toward 100x performance, `prune` cuts dead code and complexity toward half the LOC without breaking behavior, `props` mines git bug-fix history into property-based tests, and `prove` extracts implicit invariants and formally proves them or produces reproducing counterexamples. Passing `all` runs all four in safety-first order (`props` -> `prove` -> `prune` -> `speed`) while keeping every approval gate intact.
 
 ### `/brain` (Claude Code only)
 

@@ -1,13 +1,13 @@
 ---
 name: forge
-description: "Runs high-leverage codebase engineering in four modes: speed (100x faster), prune (cut half the code without breaking behavior), props (turn past bug fixes into property tests), and prove (find implicit invariants and prove them or find counterexamples). Use only when the user types /forge."
+description: "Runs high-leverage codebase engineering in four modes: speed (100x faster), prune (cut half the code without breaking behavior), props (turn past bug fixes into property tests), prove (find implicit invariants and prove them or find counterexamples), or all (run all four in sequence). Use only when the user types /forge."
 ---
 
 # Forge
 
 Run one of four high-leverage engineering passes on a codebase or module, grounded in measurements, tests, or formal checks.
 
-Argument format: `[speed | prune | props | prove] [target path or scope]`. If no mode is given, ask which mode to run before touching any file. Talk to the user in the language they use.
+Argument format: `[speed | prune | props | prove | all] [target path or scope]`. If no mode is given, ask which mode to run before touching any file. Talk to the user in the language they use.
 
 ## Shared rules
 
@@ -50,6 +50,17 @@ Argument format: `[speed | prune | props | prove] [target path or scope]`. If no
 4. **Reproduce counterexamples on real code.** Turn every model counterexample into an executable test against the real implementation to separate real bugs from modeling gaps.
 5. **Report.** Present an invariant table: statement, code location, status (Proved, Counterexample found, Bounded-checked, or Unresolved), proof script or reproducing test path, and recommended fix or assertion.
 
+## Mode: `all` (run all four passes in order)
+
+Run the four passes in the order that builds safety before making aggressive changes:
+
+1. **`props`**: mine historical bugs into property tests to strengthen the safety net first.
+2. **`prove`**: extract implicit invariants, run formal/bounded checks, and turn any real counterexamples into reproducing tests before restructuring.
+3. **`prune`**: delete dead code and over-engineered complexity with the strengthened test suite guarding behavior, pausing for approval before deleting.
+4. **`speed`**: benchmark, profile, and optimize the simplified, verified codebase so effort is never wasted on dead or broken code.
+
+Keep every approval gate and verification check intact between passes. Re-run the full test suite and property tests after `prune` and `speed`.
+
 ## Message format
 
 Lead with the key numbers first, then use short sections:
@@ -58,6 +69,7 @@ Lead with the key numbers first, then use short sections:
 - **`prune`**: before/after LOC and percentage cut, approved slices removed, test results, and irreducible remainder.
 - **`props`**: commits mined, bug classes covered, property test table, and mutation/historical validation results.
 - **`prove`**: invariants found, counts by status (Proved / Counterexample / Bounded / Unresolved), invariant table, and reproducing tests or proof artifacts.
+- **`all`**: combined scorecard covering all four passes in order, followed by the per-pass details.
 
 ## Do not
 
