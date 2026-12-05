@@ -45,7 +45,7 @@ cp -R skills/* ~/.agents/skills/
 | 路徑 | 內容 |
 |---|---|
 | `agents/` | 7 個 subagent，Antigravity CLI 格式。**修改來源。** |
-| `skills/` | 7 個 skill，Agent Skills 格式。**修改來源。** |
+| `skills/` | 8 個 skill，Agent Skills 格式。**修改來源。** |
 | `claude-only/` | 只限 Claude Code 的項目（`agy-runner`、`/brain` 與 `tools/agy_run.py`）。**修改來源。** |
 | `targets/` | `build.ps1` 產生的 Claude Code 與 Codex 版本。不要手動修改。 |
 | `build.ps1` | 從 `agents/`、`skills/` 與 `claude-only/` 產生 `targets/`。 |
@@ -89,6 +89,7 @@ cp -R skills/* ~/.agents/skills/
 | `/wrap-up` | Antigravity CLI、Claude Code、Codex | 收工：用 `checker` 檢查改動、commit，並給總結。 |
 | `/session-review` | Antigravity CLI、Claude Code、Codex | 回顧最近的 Antigravity（或 Claude Code）對話紀錄，整理習慣並建議規則或 skill。 |
 | `/context-audit` | Antigravity CLI、Claude Code、Codex | 稽核給 agent 看的文字檔，把可強制執行的規則改寫成程式、lint 與測試，並用盲測消融實驗驗證剩餘文字。 |
+| `/forge` | Antigravity CLI、Claude Code、Codex | 四種高槓桿工程模式：百倍提速（`speed`）、砍半程式碼不破壞行為（`prune`）、修過的 bug 轉性質測試（`props`）、隱含不變量證明或找反例（`prove`）。 |
 | `/brain` | 只限 Claude Code | 用 Fable（high effort）規劃大型工作，再分派給角色導向團隊。 |
 
 呼叫 skill 時，在 Antigravity CLI 和 Claude Code 輸入 `/名稱`，在 Codex 輸入 `$名稱`。所有 skill 皆為手動觸發：Antigravity 靠描述中的「Use only when ...」，Claude Code 加上 `disable-model-invocation: true`，Codex 則靠自動產生的 `agents/openai.yaml`。
@@ -148,6 +149,14 @@ cp -R skills/* ~/.agents/skills/
 ```
 
 稽核 repo 內所有給 agent 看的非結構化文字（`AGENTS.md`、skill、cursor 規則、架構與規格文件）。先盤點檔案位元組大小，將每條規則分類為重述程式碼、可機械強制執行、或不可簡化的判斷準則，並在刪除文字與啟動消融實驗前先暫停取得確認；把可強制執行的規則移入 lint、型別與測試，再用預先登記刪減規則的盲測 A/B/C 消融實驗決定是否保留剩餘文字。
+
+### `/forge`
+
+```
+/forge [speed | prune | props | prove] [目標路徑或範圍]
+```
+
+以量化基準與嚴格驗證執行四種高槓桿工程模式：`speed` 先 profiling 再針對瓶頸朝百倍提速優化；`prune` 先鎖定測試再分批刪除冗餘與過度抽象，朝砍半行數邁進且不破壞行為；`props` 從 git 歷史挖出修過的 bug 並抽象成性質測試；`prove` 找出隱含不變量，以形式驗證證明或產出可重現反例。
 
 ### `/brain`（只限 Claude Code）
 

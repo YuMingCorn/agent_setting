@@ -24,6 +24,7 @@ $claudeAgentConfig = @{
 $claudeSkillHints = @{
     'context-audit'   = "[scope path or 'inventory-only'; default: whole repo]"
     'first-principle' = "[the problem to think through; default: the user's latest request]"
+    'forge'           = "[speed | prune | props | prove] [target path or scope]"
     'reframe'         = "[the request to clarify; default: the user's latest request]"
     'restate'         = "[the task to restate; default: the user's latest request]"
     'session-review'  = "[days, default 30] [project name filter]"
